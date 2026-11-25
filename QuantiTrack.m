@@ -59,7 +59,7 @@ handles = QT_menuSetup(handles);
 handles.output = hObject;
 
 %Check if parallel computing toolbox is available
-gui_version_str = 'v2026.11.20';
+gui_version_str = 'v2026.11.25';
 VER = ver;
 
 
@@ -554,7 +554,7 @@ function loadButton_Callback(hObject, eventdata, handles)
 % Load the image.
 title_str = 'Select stack for read out';
 if ~ispc; menu(title_str,'OK'); end
-if isfield(handles.Data,'pathName')
+if isfield(handles,'Data') && isfield(handles.Data,'pathName')
     [fileName,pathName]  = uigetfile('*.tif',title_str, handles.Data.pathName);
 else
     [fileName,pathName]  = uigetfile('*.tif',title_str);
