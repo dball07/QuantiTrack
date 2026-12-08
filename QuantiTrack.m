@@ -2050,10 +2050,12 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-handles = setParamValues(handles);
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
+    
+    handles = setParamValues(handles);
+end
 
 
 % Update handles structure
@@ -2078,11 +2080,12 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-handles = setParamValues(handles);
-
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
+    
+    handles = setParamValues(handles);
+end
 
 % Update handles structure
 guidata(hObject, handles);
@@ -2104,10 +2107,12 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-handles = setParamValues(handles);
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
+    
+    handles = setParamValues(handles);
+end
 
 
 % Update handles structure
@@ -2826,11 +2831,12 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-handles = setParamValues(handles);
-
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
+    
+    handles = setParamValues(handles);
+end
 
 % Update handles structure
 guidata(hObject, handles);
@@ -8484,18 +8490,20 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-%update the values
-handles = setParamValues(handles);
-
-QT_location = getQuantiTrackLoc();
-
-Profiles = handles.Profiles;
-lastProfile = handles.curProfileID;
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
     
-save(fullfile(QT_location,'QuantiTrack_localDefaults.mat'), 'Profiles', 'lastProfile');
+    %update the values
+    handles = setParamValues(handles);
+    
+    QT_location = getQuantiTrackLoc();
+    
+    Profiles = handles.Profiles;
+    lastProfile = handles.curProfileID;
+        
+    save(fullfile(QT_location,'QuantiTrack_localDefaults.mat'), 'Profiles', 'lastProfile');
+end
 
 guidata(hObject,handles);
 
@@ -8615,10 +8623,12 @@ waitfor(profileEditor_gui);
 
 %Retrieve the preprocessing results
 OUTvars = getappdata(handles.figure1,'QuantiTrackParamEditorVals');
-handles.Profiles = OUTvars{1};
-handles.curProfileID = OUTvars{2};
-
-handles = setParamValues(handles);
+if ~isempty(OUTvars)
+    handles.Profiles = OUTvars{1};
+    handles.curProfileID = OUTvars{2};
+    
+    handles = setParamValues(handles);
+end
 
 % Update handles structure
 guidata(hObject, handles);
